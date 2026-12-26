@@ -7,6 +7,8 @@
 | 路径 | 说明 |
 | :--- | :--- |
 | [ir-foundations/cfg-ssa.md](ir-foundations/cfg-ssa.md) | 扁平 IR 读法、CFG / Basic Block 构建算法、SSA / `φ`、支配关系与 Out-of-SSA |
+| [ir-foundations/p5.md](ir-foundations/p5.md) | 数据流分析（p5：Reaching Definitions / Worklist / 单调性 / 四类分析总表 / Liveness 与 UB 复用） |
+| [ir-foundations/p7.md](ir-foundations/p7.md) | 支配关系笔记（p7：Dom / idom / DF / `φ` 反推 / 后支配 / 自然循环与可规约 CFG / LICM） |
 | [ir-foundations/llvm-vs-mlir.md](ir-foundations/llvm-vs-mlir.md) | Bril / LLVM IR / MLIR（`scf` / `cf` / `llvm`）对照、Block Arguments 与方言速查 |
 | [experiments/demo-cfg-ssa/](experiments/demo-cfg-ssa/) | `for + if-else` 最小验证用例及 `clang 20.1.0 -O1` LLVM IR 输出摘录 |
 

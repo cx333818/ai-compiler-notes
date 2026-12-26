@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .card { fill: #1e293b; stroke: #334155; stroke-width: 1.5; rx: 12; }
+      .card-ok { fill: #122b23; stroke: #22c55e; stroke-width: 1.5; rx: 12; }
+      .title { fill: #f8fafc; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 24px; font-weight: 700; text-anchor: middle; }
+      .subtitle { fill: #94a3b8; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; text-anchor: middle; }
+      .ctitle { fill: #f1f5f9; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 15px; font-weight: 700; text-anchor: middle; }
+      .cdesc { fill: #cbd5e1; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5px; text-anchor: middle; }
+      .n-entry { fill: #164e63; stroke: #22d3ee; stroke-width: 1.6; rx: 7; }
+      .n-loop { fill: #1e3a5f; stroke: #38bdf8; stroke-width: 1.6; rx: 7; }
+      .n-body { fill: #1e3a5f; stroke: #60a5fa; stroke-width: 1.6; rx: 7; }
+      .n-exit { fill: #334155; stroke: #94a3b8; stroke-width: 1.5; rx: 7; }
+      .n-hi { fill: #451a03; stroke: #f59e0b; stroke-width: 1.8; rx: 7; }
+      .n-orange { fill: #431407; stroke: #fb923c; stroke-width: 1.8; rx: 7; }
+      .ntxt { fill: #f8fafc; font-family: "Consolas", "Microsoft YaHei", sans-serif; font-size: 12.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+      .edge { fill: none; stroke: #94a3b8; stroke-width: 1.7; marker-end: url(#arr); }
+      .edge-red { fill: none; stroke: #f43f5e; stroke-width: 2; marker-end: url(#arr-red); }
+      .edge-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 4 3; }
+      .elbl { fill: #94a3b8; font-family: "Consolas", "Microsoft YaHei", sans-serif; font-size: 10.5px; }
+      .elbl-red { fill: #fb7185; font-family: "Consolas", "Microsoft YaHei", sans-serif; font-size: 11px; font-weight: 600; text-anchor: middle; }
+      .ok-h { fill: #86efac; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13.5px; font-weight: 700; }
+      .ok-t { fill: #e2e8f0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 12px; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="680"/>
+  <text class="title" x="600" y="38">可规约 CFG 图化简过程（6 块图 → 单节点）</text>
+  <text class="subtitle" x="600" y="62">规则：单前驱吸收（合并）+ 自然循环缩成自环后删除；全图缩为 1 个点即完全可规约</text>
+
+  <!-- 格 0: 原图 -->
+  <g transform="translate(20, 84)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">原图（Original Graph）</text>
+    <text class="cdesc" x="137" y="45">回边为 endif → loop（单入口循环）</text>
+
+    <path class="edge" d="M 137 94 L 137 112"/>
+    <path class="edge" d="M 137 138 L 137 156"/>
+    <path class="edge" d="M 169 130 L 210 156"/>
+    <path class="edge" d="M 122 182 L 104 200"/>
+    <path class="edge" d="M 148 182 L 160 236"/>
+    <path class="edge" d="M 118 222 L 134 240"/>
+    <path class="edge-red" d="M 128 250 C 26 262, 26 125, 104 125"/>
+    <text class="elbl" x="12" y="188">back-</text>
+    <text class="elbl" x="15" y="200">edge</text>
+
+    <rect class="n-entry" x="105" y="68" width="64" height="26"/>
+    <text class="ntxt" x="137" y="81">entry</text>
+    <rect class="n-loop" x="105" y="112" width="64" height="26"/>
+    <text class="ntxt" x="137" y="125">loop</text>
+    <rect class="n-body" x="105" y="156" width="64" height="26"/>
+    <text class="ntxt" x="137" y="169">body</text>
+    <rect class="n-exit" x="196" y="156" width="56" height="26"/>
+    <text class="ntxt" x="224" y="169">exit</text>
+    <rect class="n-hi" x="64" y="200" width="58" height="26"/>
+    <text class="ntxt" x="93" y="213">then</text>
+    <rect class="n-orange" x="128" y="237" width="66" height="26"/>
+    <text class="ntxt" x="161" y="250">endif</text>
+  </g>
+
+  <!-- 格 1: 1. then 合并进 body -->
+  <g transform="translate(316, 84)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">1. then 合并进 body</text>
+    <text class="cdesc" x="137" y="45">then 只有 1 个前驱 body → 吸收</text>
+
+    <path class="edge" d="M 137 100 L 137 120"/>
+    <path class="edge" d="M 137 146 L 137 170"/>
+    <path class="edge" d="M 169 138 L 222 170"/>
+    <path class="edge" d="M 137 196 L 137 228"/>
+    <path class="edge-red" d="M 104 241 C 30 241, 30 133, 104 133"/>
+    <text class="elbl" x="14" y="185">back-</text>
+    <text class="elbl" x="17" y="197">edge</text>
+
+    <rect class="n-entry" x="105" y="74" width="64" height="26"/>
+    <text class="ntxt" x="137" y="87">entry</text>
+    <rect class="n-loop" x="105" y="120" width="64" height="26"/>
+    <text class="ntxt" x="137" y="133">loop</text>
+    <rect class="n-hi" x="82" y="170" width="110" height="26"/>
+    <text class="ntxt" x="137" y="183">body (+then)</text>
+    <rect class="n-exit" x="206" y="170" width="52" height="26"/>
+    <text class="ntxt" x="232" y="183">exit</text>
+    <rect class="n-orange" x="104" y="228" width="66" height="26"/>
+    <text class="ntxt" x="137" y="241">endif</text>
+  </g>
+
+  <!-- 格 2: 2. endif 合并进 body -->
+  <g transform="translate(612, 84)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">2. endif 合并进 body</text>
+    <text class="cdesc" x="137" y="45">endif 现仅 1 个前驱 body → 吸收</text>
+
+    <path class="edge" d="M 137 106 L 137 132"/>
+    <path class="edge" d="M 137 158 L 122 196"/>
+    <path class="edge" d="M 169 150 L 224 196"/>
+    <path class="edge-red" d="M 48 209 C 16 204, 16 145, 104 145"/>
+
+    <rect class="n-entry" x="105" y="80" width="64" height="26"/>
+    <text class="ntxt" x="137" y="93">entry</text>
+    <rect class="n-loop" x="105" y="132" width="64" height="26"/>
+    <text class="ntxt" x="137" y="145">loop</text>
+    <rect class="n-orange" x="48" y="196" width="148" height="28"/>
+    <text class="ntxt" x="122" y="210">body (+then, endif)</text>
+    <rect class="n-exit" x="208" y="197" width="52" height="26"/>
+    <text class="ntxt" x="234" y="210">exit</text>
+  </g>
+
+  <!-- 格 3: 3. body 合并进 loop -->
+  <g transform="translate(908, 84)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">3. body 合并进 loop</text>
+    <text class="cdesc" x="137" y="45">body 仅 1 个前驱 loop → 缩成自环</text>
+
+    <path class="edge" d="M 137 108 L 137 146"/>
+    <path class="edge-red" d="M 110 174 C 86 226, 174 226, 150 175"/>
+    <path class="edge" d="M 190 174 L 222 222"/>
+    <text class="elbl-red" x="122" y="232">自环 loop → loop</text>
+
+    <rect class="n-entry" x="105" y="82" width="64" height="26"/>
+    <text class="ntxt" x="137" y="95">entry</text>
+    <rect class="n-orange" x="40" y="146" width="194" height="28"/>
+    <text class="ntxt" x="137" y="160">loop (+body, then, endif)</text>
+    <rect class="n-exit" x="202" y="222" width="54" height="26"/>
+    <text class="ntxt" x="229" y="235">exit</text>
+  </g>
+
+  <!-- 格 4: 4. 删掉自环 -->
+  <g transform="translate(20, 384)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">4. 删掉自环 loop → loop</text>
+    <text class="cdesc" x="137" y="45">自然循环缩成自环后直接删除</text>
+
+    <path class="edge" d="M 137 110 L 137 148"/>
+    <path class="edge-dash" d="M 70 156 C 36 144, 36 184, 70 170"/>
+    <text class="elbl" x="16" y="195">移除自环</text>
+    <path class="edge" d="M 164 176 L 204 222"/>
+
+    <rect class="n-entry" x="105" y="84" width="64" height="26"/>
+    <text class="ntxt" x="137" y="97">entry</text>
+    <rect class="n-loop" x="70" y="148" width="134" height="28"/>
+    <text class="ntxt" x="137" y="162">loop (+body...)</text>
+    <rect class="n-exit" x="188" y="222" width="56" height="26"/>
+    <text class="ntxt" x="216" y="235">exit</text>
+  </g>
+
+  <!-- 格 5: 5. exit 合并进 loop -->
+  <g transform="translate(316, 384)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">5. exit 合并进 loop</text>
+    <text class="cdesc" x="137" y="45">exit 只有 1 个前驱 loop → 吸收</text>
+
+    <path class="edge" d="M 137 128 L 137 172"/>
+
+    <rect class="n-entry" x="105" y="102" width="64" height="26"/>
+    <text class="ntxt" x="137" y="115">entry</text>
+    <rect class="n-loop" x="50" y="172" width="174" height="28"/>
+    <text class="ntxt" x="137" y="186">loop (+body..., exit)</text>
+  </g>
+
+  <!-- 格 6: 6. loop 合并进 entry -->
+  <g transform="translate(612, 384)">
+    <rect class="card" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="26">6. loop 合并进 entry</text>
+    <text class="cdesc" x="137" y="45">loop 只有 1 个前驱 entry → 吸收</text>
+
+    <rect class="n-hi" x="56" y="148" width="162" height="32"/>
+    <text class="ntxt" x="137" y="164">entry（化简完成）</text>
+  </g>
+
+  <!-- 格 7: 规约结论 -->
+  <g transform="translate(908, 384)">
+    <rect class="card-ok" x="0" y="0" width="274" height="280"/>
+    <text class="ctitle" x="137" y="28">规约结论（Conclusion）</text>
+    <text class="ok-h" x="22" y="64">✓ 6 点缩为 1 点，完全可规约</text>
+    <text class="ok-t" x="22" y="96">1. then 合并进 body</text>
+    <text class="ok-t" x="22" y="120">2. endif 合并进 body</text>
+    <text class="ok-t" x="22" y="144">3. body 合并进 loop（形成自环）</text>
+    <text class="ok-t" x="22" y="168">4. 删掉自环 loop → loop</text>
+    <text class="ok-t" x="22" y="192">5. exit 合并进 loop</text>
+    <text class="ok-t" x="22" y="216">6. loop 合并进 entry</text>
+    <text class="ok-h" x="22" y="252">→ 最终收缩为单一节点 entry</text>
+  </g>
+</svg>
