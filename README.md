@@ -14,6 +14,7 @@
 | [ir-foundations/llvm-vs-mlir.md](ir-foundations/llvm-vs-mlir.md) | Bril / LLVM IR / MLIR（`scf` / `cf` / `llvm`）对照、Block Arguments 与方言速查 |
 | [experiments/demo-cfg-ssa/](experiments/demo-cfg-ssa/) | `for + if-else` 最小验证用例及 `clang 20.1.0 -O1` LLVM IR 输出摘录 |
 | [experiments/mlc-tensorir-relax/](experiments/mlc-tensorir-relax/) | `apache-tvm 0.27` 一键复现脚本：`mm_relu_schedule.py`（TensorIR 调度与 Tile 消融）+ `relax_fuse_demo.py`（Relax 四步融合） |
+| [experiments/mlir-env-check/](experiments/mlir-env-check/) | WSL2 LLVM/MLIR 19 一键复现指南、Out-of-tree CMake 模板、`basic_passes.mlir` 变换与 `FileCheck` 正反例回归测试 |
 
 ## 复现方式
 
@@ -22,4 +23,10 @@
 ```bash
 clang -O0 -S -emit-llvm experiments/demo-cfg-ssa/demo.c -o -
 clang -O1 -S -emit-llvm experiments/demo-cfg-ssa/demo.c -o -
+```
+
+在 WSL2 Ubuntu 22.04 中一键验收 MLIR 19 工具链与 `FileCheck` 回归测试：
+
+```bash
+bash experiments/mlir-env-check/verify.sh
 ```
